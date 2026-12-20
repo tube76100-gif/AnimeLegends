@@ -1,0 +1,46 @@
+{
+  "name": "anime-legends-multiverse",
+  "version": "1.0.0",
+  "description": "Anime Legends: Multiverse — Desktop Mac App",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:mac": "electron-builder --mac dmg zip",
+    "prebuild:mac": "bash -c 'for d in \"/Volumes/Anime Legends Multiverse\"*; do [ -e \"$d\" ] && hdiutil detach -force \"$d\" >/dev/null 2>&1 || true; done; rm -rf dist'",
+    "build:mac:zip": "electron-builder --mac zip"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.animelegends.multiverse",
+    "productName": "Anime Legends Multiverse",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "www/**/*",
+      "build/icon.png"
+    ],
+    "mac": {
+      "category": "public.app-category.games",
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ]
+    },
+    "dmg": {
+      "title": "Anime Legends Multiverse-${version}-${arch}",
+      "writeUpdateInfo": false
+    }
+  }
+}
